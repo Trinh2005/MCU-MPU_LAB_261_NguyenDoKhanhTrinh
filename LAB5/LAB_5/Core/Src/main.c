@@ -124,7 +124,7 @@ int main(void)
   HAL_TIM_Base_Start_IT(&htim2);
 
   setTimer(0, 10);
-  setTimer(1, 100);   // TEST: doi lai 500 khi nop   // LED PA5 nhay moi 500 ms
+  setTimer(1, 500);   // LED PA5 nhay moi 500 ms
 
   /* USER CODE END 2 */
 
@@ -140,7 +140,7 @@ int main(void)
 
 	  // LED PA5 nhay de bao chuong trinh dang chay
 	  if(timer_flag[1] == 1){
-		  setTimer(1, 100);   // TEST: doi lai 500 khi nop
+		  setTimer(1, 500);
 		  HAL_GPIO_TogglePin(LED_RED_GPIO_Port, LED_RED_Pin);
 	  }
     /* USER CODE END WHILE */

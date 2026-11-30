@@ -44,6 +44,7 @@ void uart_communication_fsm(){
 			HAL_ADC_Start(&hadc1);
 			HAL_ADC_PollForConversion(&hadc1, 1000);
 			ADC_value = HAL_ADC_GetValue(&hadc1);
+			HAL_ADC_Stop(&hadc1);   // tat ADC sau khi doc xong 1 lan
 
 			//send uart signal !ADC=1234#
 			make_packet(ADC_value);
@@ -53,7 +54,7 @@ void uart_communication_fsm(){
 			status_uart = UART_WAIT;
 
 			//set timer 3s
-			setTimer(0, 600);   // TEST: doi lai 3000 khi nop
+			setTimer(0, 3000);
 			break;
 		case UART_WAIT:
 			//next state
@@ -67,7 +68,7 @@ void uart_communication_fsm(){
                     // time out 3s -> send again
                     HAL_UART_Transmit(&huart2, (uint8_t*)str, strlen(str), 1000);
                     //reset timer s3
-                    setTimer(0, 600);   // TEST: doi lai 3000 khi nop
+                    setTimer(0, 3000);
 				}
 			}
 			break;
